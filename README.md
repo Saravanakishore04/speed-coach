@@ -1,3 +1,5 @@
+![ci](https://github.com/Saravanakishore04/speed-coach/actions/workflows/ci.yml/badge.svg)
+
 # 🏃 Speed Coach: a voice running coach
 
 Speed Coach talks to you through your headphones while you run. It reads out your distance and pace as you go, and you can ask it questions out loud without looking at your phone:
