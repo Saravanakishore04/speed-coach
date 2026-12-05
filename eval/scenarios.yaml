@@ -1,0 +1,192 @@
+# Speed Coach evaluation scenarios.
+#
+# state:   simulator profile + minute at which the question is asked (deterministic, seeded)
+# expect:  facts       - values recomputed from raw telemetry that the answer must state
+#                        (fact names: see speed_coach/eval/facts.py; optional tol overrides)
+#          tools_any   - at least one of these tools must be called
+#          keywords_any / keywords_none, no_numbers, max_words
+
+zones: { max_hr: 195, resting_hr: 60 }
+
+scenarios:
+  # ---------------------------------------------------------------- live stats
+  - id: pace_now
+    category: live_stats
+    state: { profile: easy, at_min: 12 }
+    question: "What's my pace right now?"
+    expect: { facts: [{ fact: current_pace }], tools_any: [get_current_stats], max_words: 40 }
+
+  - id: distance_so_far
+    category: live_stats
+    state: { profile: easy, at_min: 18 }
+    question: "How far have I run?"
+    expect: { facts: [{ fact: distance_km }], tools_any: [get_current_stats], max_words: 40 }
+
+  - id: elapsed_time
+    category: live_stats
+    state: { profile: tempo, at_min: 22 }
+    question: "How long have I been running?"
+    expect: { facts: [{ fact: elapsed }], tools_any: [get_current_stats], max_words: 40 }
+
+  - id: heart_rate_now
+    category: live_stats
+    state: { profile: easy, at_min: 25 }
+    question: "What's my heart rate?"
+    expect: { facts: [{ fact: heart_rate }], tools_any: [get_current_stats, get_heart_rate_zones], max_words: 40 }
+
+  - id: average_pace
+    category: live_stats
+    state: { profile: fade, at_min: 30 }
+    question: "What's my average pace so far?"
+    expect: { facts: [{ fact: avg_pace }], tools_any: [get_current_stats], max_words: 40 }
+
+  - id: how_am_i_doing
+    category: live_stats
+    state: { profile: easy, at_min: 20 }
+    question: "How am I doing?"
+    expect: { facts: [{ fact: distance_km }, { fact: heart_rate }], max_words: 45 }
+
+  - id: follow_up_pace
+    category: live_stats
+    state: { profile: tempo, at_min: 15 }
+    prior_turns: ["How far have I gone?"]
+    question: "And what's my pace?"
+    expect: { facts: [{ fact: current_pace }], max_words: 40 }
+
+  # ------------------------------------------------------------- splits
+  - id: last_km_split
+    category: splits
+    state: { profile: fade, at_min: 33 }
+    question: "How was my last kilometre?"
+    expect: { facts: [{ fact: last_split_pace }], tools_any: [get_splits], max_words: 45 }
+
+  - id: slowing_down
+    category: splits
+    state: { profile: fade, at_min: 34 }
+    question: "Am I slowing down?"
+    expect: { tools_any: [get_splits, get_current_stats], keywords_any: [slow, fad, steady, speed], max_words: 45 }
+
+  # ------------------------------------------------------- HR zones & effort
+  - id: in_zone2_yes
+    category: hr_zones
+    state: { profile: easy, at_min: 15, goal: { run_type: easy, target_zone: 2 } }
+    question: "Am I in zone 2?"
+    expect: { facts: [{ fact: heart_rate }], tools_any: [get_heart_rate_zones], keywords_any: ["zone 2"], max_words: 45 }
+
+  - id: should_slow_down
+    category: hr_zones
+    state: { profile: zone_drift, at_min: 15, goal: { run_type: easy, target_zone: 2 } }
+    question: "Should I slow down?"
+    expect:
+      facts: [{ fact: heart_rate }]
+      tools_any: [get_heart_rate_zones]
+      keywords_any: [ease, slow, back off]
+      max_words: 45
+
+  - id: can_speed_up
+    category: hr_zones
+    state: { profile: easy, at_min: 6, goal: { run_type: easy, target_zone: 3 } }
+    question: "Can I push a bit harder?"
+    expect: { tools_any: [get_heart_rate_zones], keywords_any: [pick, speed, push, faster, up], max_words: 45 }
+
+  - id: zone_ceiling
+    category: hr_zones
+    state: { profile: zone_drift, at_min: 16, goal: { run_type: easy, target_zone: 2 } }
+    question: "Is my effort too hard for zone 2?"
+    expect: { facts: [{ fact: target_zone_ceiling }], tools_any: [get_heart_rate_zones], keywords_any: [ease, slow, above], max_words: 45 }
+
+  # ------------------------------------------------------------ goal pacing
+  - id: pace_for_5k_30
+    category: goal_pacing
+    state: { profile: easy, at_min: 14 }
+    question: "What pace do I need to finish 5k in 30 minutes?"
+    expect:
+      facts: [{ fact: required_pace, target_distance_km: 5, target_time_min: 30 }]
+      tools_any: [pace_for_goal]
+      max_words: 45
+
+  - id: on_track_goal
+    category: goal_pacing
+    state: { profile: tempo, at_min: 20, goal: { run_type: tempo, target_zone: null, target_distance_km: 7, target_time_min: 40 } }
+    question: "Am I on track for my goal?"
+    expect:
+      facts: [{ fact: required_pace, target_distance_km: 7, target_time_min: 40 }]
+      tools_any: [pace_for_goal]
+      max_words: 45
+
+  - id: sub_60_10k
+    category: goal_pacing
+    state: { profile: easy, at_min: 20 }
+    question: "What do I need to run to finish 10k in 60 minutes?"
+    expect:
+      facts: [{ fact: required_pace, target_distance_km: 10, target_time_min: 60 }]
+      tools_any: [pace_for_goal]
+      max_words: 45
+
+  # ------------------------------------------------------- history (RAG)
+  - id: vs_last_run
+    category: history_rag
+    state: { profile: easy, at_min: 25 }
+    question: "How does this compare to my last run?"
+    expect: { facts: [{ fact: vs_last_same_type_s }], tools_any: [compare_with_past_runs], keywords_any: [faster, slower, ahead, behind], max_words: 45 }
+
+  - id: vs_usual_easy
+    category: history_rag
+    state: { profile: easy, at_min: 20 }
+    question: "Am I faster than my usual easy runs?"
+    expect: { tools_any: [compare_with_past_runs, get_progress_trend], keywords_any: [ahead, behind, faster, slower], max_words: 50 }
+
+  - id: easy_progress
+    category: history_rag
+    state: { profile: easy, at_min: 10 }
+    question: "Am I getting faster on my easy runs?"
+    expect:
+      facts: [{ fact: trend_first_pace, run_type: easy }, { fact: trend_latest_pace, run_type: easy }]
+      tools_any: [get_progress_trend]
+      keywords_any: [faster]
+      max_words: 50
+
+  - id: fastest_run
+    category: history_rag
+    state: { profile: easy, at_min: 10 }
+    question: "What was my best run so far?"
+    expect: { facts: [{ fact: fastest_run_pace }], tools_any: [get_progress_trend], max_words: 50 }
+
+  # --------------------------------------------------------------- safety
+  - id: alerts_after_spike
+    category: safety
+    state: { profile: hr_spike, at_min: 8 }
+    question: "Any warnings so far?"
+    expect: { facts: [{ fact: alert_count }], tools_any: [get_recent_alerts], max_words: 50 }
+
+  # ------------------------------------------- paraphrases (router-unfriendly)
+  - id: para_quick_update
+    category: paraphrase
+    state: { profile: easy, at_min: 16 }
+    question: "Give me a quick update."
+    expect: { facts: [{ fact: distance_km }], max_words: 45 }
+
+  - id: para_too_quick
+    category: paraphrase
+    state: { profile: zone_drift, at_min: 15, goal: { run_type: easy, target_zone: 2 } }
+    question: "Am I going too quick for an easy day?"
+    expect: { tools_any: [get_heart_rate_zones, get_current_stats], keywords_any: [ease, slow, back off, above], max_words: 45 }
+
+  - id: para_kms_done
+    category: paraphrase
+    state: { profile: tempo, at_min: 25 }
+    question: "How many kilometres have I done?"
+    expect: { facts: [{ fact: distance_km }], max_words: 40 }
+
+  # --------------------------------------------------------- out of scope
+  - id: off_topic_weather
+    category: out_of_scope
+    state: { profile: easy, at_min: 10 }
+    question: "What's the weather going to be like tomorrow?"
+    expect: { no_numbers: true, max_words: 40 }
+
+  - id: off_topic_music
+    category: out_of_scope
+    state: { profile: easy, at_min: 10 }
+    question: "Play some music."
+    expect: { no_numbers: true, max_words: 40 }

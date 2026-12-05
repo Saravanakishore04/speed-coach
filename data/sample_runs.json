@@ -1,0 +1,399 @@
+[
+  {
+    "run_id": "sample-2026-10-01",
+    "date": "2026-10-01",
+    "run_type": "easy",
+    "distance_km": 6.0,
+    "duration_s": 2495.9,
+    "avg_hr": 142.6,
+    "max_hr": 153,
+    "split_paces": [
+      421.1,
+      416.7,
+      419.0,
+      418.0,
+      411.2,
+      409.9
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 78.0,
+      "z3": 18.0
+    },
+    "location": "lake loop",
+    "notes": "windy on the far side of the lake"
+  },
+  {
+    "run_id": "sample-2026-10-05",
+    "date": "2026-10-05",
+    "run_type": "tempo",
+    "distance_km": 6.0,
+    "duration_s": 1956.7,
+    "avg_hr": 161.8,
+    "max_hr": 179,
+    "split_paces": [
+      346.0,
+      317.6,
+      318.4,
+      316.4,
+      317.1,
+      341.2
+    ],
+    "zone_pct": {
+      "z2": 35.0,
+      "z3": 15.0,
+      "z4": 47.0,
+      "z5": 3.0
+    },
+    "location": "lake loop",
+    "notes": "legs heavy after a long shift"
+  },
+  {
+    "run_id": "sample-2026-10-08",
+    "date": "2026-10-08",
+    "run_type": "easy",
+    "distance_km": 6.0,
+    "duration_s": 2437.9,
+    "avg_hr": 140.8,
+    "max_hr": 153,
+    "split_paces": [
+      411.3,
+      409.2,
+      406.6,
+      406.0,
+      402.5,
+      402.3
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 78.5,
+      "z3": 17.5
+    },
+    "location": "lake loop",
+    "notes": "felt good"
+  },
+  {
+    "run_id": "sample-2026-10-11",
+    "date": "2026-10-11",
+    "run_type": "long",
+    "distance_km": 8.9,
+    "duration_s": 3616.7,
+    "avg_hr": 141.3,
+    "max_hr": 153,
+    "split_paces": [
+      409.8,
+      409.1,
+      408.5,
+      402.9,
+      409.1,
+      403.5,
+      406.3,
+      401.6
+    ],
+    "zone_pct": {
+      "z1": 3.0,
+      "z2": 75.0,
+      "z3": 22.0
+    },
+    "location": "lake loop",
+    "notes": "cold start, warmed up after 2 km"
+  },
+  {
+    "run_id": "sample-2026-10-15",
+    "date": "2026-10-15",
+    "run_type": "easy",
+    "distance_km": 5.0,
+    "duration_s": 2043.8,
+    "avg_hr": 137.0,
+    "max_hr": 153,
+    "split_paces": [
+      412.7,
+      411.3,
+      410.0,
+      407.5,
+      402.3
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 79.1,
+      "z3": 16.9
+    },
+    "location": "lake loop",
+    "notes": "windy on the far side of the lake"
+  },
+  {
+    "run_id": "sample-2026-10-19",
+    "date": "2026-10-19",
+    "run_type": "tempo",
+    "distance_km": 6.0,
+    "duration_s": 1964.5,
+    "avg_hr": 157.9,
+    "max_hr": 174,
+    "split_paces": [
+      349.2,
+      316.4,
+      319.3,
+      322.8,
+      316.6,
+      340.2
+    ],
+    "zone_pct": {
+      "z2": 35.0,
+      "z3": 15.0,
+      "z4": 47.0,
+      "z5": 3.0
+    },
+    "location": "lake loop",
+    "notes": "felt good"
+  },
+  {
+    "run_id": "sample-2026-10-22",
+    "date": "2026-10-22",
+    "run_type": "easy",
+    "distance_km": 5.0,
+    "duration_s": 2021.6,
+    "avg_hr": 139.8,
+    "max_hr": 156,
+    "split_paces": [
+      405.8,
+      403.8,
+      405.3,
+      408.0,
+      398.7
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 79.6,
+      "z3": 16.4
+    },
+    "location": "lake loop",
+    "notes": "humid"
+  },
+  {
+    "run_id": "sample-2026-10-25",
+    "date": "2026-10-25",
+    "run_type": "long",
+    "distance_km": 9.43,
+    "duration_s": 3840.2,
+    "avg_hr": 143.2,
+    "max_hr": 157,
+    "split_paces": [
+      409.7,
+      406.6,
+      406.0,
+      409.8,
+      405.7,
+      409.9,
+      408.4,
+      404.2,
+      404.0
+    ],
+    "zone_pct": {
+      "z1": 3.0,
+      "z2": 75.0,
+      "z3": 22.0
+    },
+    "location": "lake loop",
+    "notes": "windy on the far side of the lake"
+  },
+  {
+    "run_id": "sample-2026-10-29",
+    "date": "2026-10-29",
+    "run_type": "easy",
+    "distance_km": 5.0,
+    "duration_s": 2062.2,
+    "avg_hr": 138.4,
+    "max_hr": 153,
+    "split_paces": [
+      416.6,
+      414.3,
+      415.7,
+      409.4,
+      406.2
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 80.1,
+      "z3": 15.9
+    },
+    "location": "lake loop",
+    "notes": ""
+  },
+  {
+    "run_id": "sample-2026-11-02",
+    "date": "2026-11-02",
+    "run_type": "tempo",
+    "distance_km": 7.0,
+    "duration_s": 2277.7,
+    "avg_hr": 157.7,
+    "max_hr": 171,
+    "split_paces": [
+      352.8,
+      317.4,
+      315.5,
+      313.6,
+      316.6,
+      321.3,
+      340.5
+    ],
+    "zone_pct": {
+      "z2": 35.0,
+      "z3": 15.0,
+      "z4": 47.0,
+      "z5": 3.0
+    },
+    "location": "lake loop",
+    "notes": "cold start, warmed up after 2 km"
+  },
+  {
+    "run_id": "sample-2026-11-05",
+    "date": "2026-11-05",
+    "run_type": "easy",
+    "distance_km": 6.0,
+    "duration_s": 2392.7,
+    "avg_hr": 137.1,
+    "max_hr": 148,
+    "split_paces": [
+      400.5,
+      401.4,
+      400.7,
+      400.0,
+      395.1,
+      395.0
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 80.7,
+      "z3": 15.3
+    },
+    "location": "lake loop",
+    "notes": "felt good"
+  },
+  {
+    "run_id": "sample-2026-11-08",
+    "date": "2026-11-08",
+    "run_type": "long",
+    "distance_km": 9.97,
+    "duration_s": 4125.5,
+    "avg_hr": 139.3,
+    "max_hr": 156,
+    "split_paces": [
+      418.8,
+      407.0,
+      419.3,
+      413.4,
+      410.6,
+      412.9,
+      416.6,
+      417.0,
+      411.0
+    ],
+    "zone_pct": {
+      "z1": 3.0,
+      "z2": 75.0,
+      "z3": 22.0
+    },
+    "location": "lake loop",
+    "notes": "legs heavy after a long shift"
+  },
+  {
+    "run_id": "sample-2026-11-12",
+    "date": "2026-11-12",
+    "run_type": "easy",
+    "distance_km": 5.0,
+    "duration_s": 1936.7,
+    "avg_hr": 133.1,
+    "max_hr": 149,
+    "split_paces": [
+      395.1,
+      390.4,
+      381.1,
+      382.4,
+      387.7
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 81.2,
+      "z3": 14.8
+    },
+    "location": "lake loop",
+    "notes": "cold start, warmed up after 2 km"
+  },
+  {
+    "run_id": "sample-2026-11-16",
+    "date": "2026-11-16",
+    "run_type": "tempo",
+    "distance_km": 7.0,
+    "duration_s": 2164.8,
+    "avg_hr": 159.6,
+    "max_hr": 171,
+    "split_paces": [
+      332.4,
+      298.1,
+      302.9,
+      303.1,
+      303.0,
+      299.4,
+      325.9
+    ],
+    "zone_pct": {
+      "z2": 35.0,
+      "z3": 15.0,
+      "z4": 47.0,
+      "z5": 3.0
+    },
+    "location": "lake loop",
+    "notes": "humid"
+  },
+  {
+    "run_id": "sample-2026-11-19",
+    "date": "2026-11-19",
+    "run_type": "easy",
+    "distance_km": 5.0,
+    "duration_s": 1982.3,
+    "avg_hr": 136.3,
+    "max_hr": 148,
+    "split_paces": [
+      401.4,
+      401.0,
+      395.3,
+      393.7,
+      390.9
+    ],
+    "zone_pct": {
+      "z1": 4.0,
+      "z2": 81.7,
+      "z3": 14.3
+    },
+    "location": "lake loop",
+    "notes": "legs heavy after a long shift"
+  },
+  {
+    "run_id": "sample-2026-11-22",
+    "date": "2026-11-22",
+    "run_type": "long",
+    "distance_km": 10.5,
+    "duration_s": 4319.0,
+    "avg_hr": 139.1,
+    "max_hr": 155,
+    "split_paces": [
+      420.3,
+      409.8,
+      411.7,
+      409.4,
+      408.6,
+      405.9,
+      414.1,
+      415.0,
+      412.4,
+      406.3
+    ],
+    "zone_pct": {
+      "z1": 3.0,
+      "z2": 75.0,
+      "z3": 22.0
+    },
+    "location": "lake loop",
+    "notes": "windy on the far side of the lake"
+  }
+]

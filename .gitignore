@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+mic_check.py
+tts_thread_test.py
+tts_thread_test2.py
+tts_test3.py
+tts_test4.py
+beep_test.py

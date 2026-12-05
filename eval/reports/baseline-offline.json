@@ -1,0 +1,816 @@
+{
+  "provider": "offline",
+  "model": null,
+  "audio": false,
+  "n": 26,
+  "accuracy_pass_rate": 0.923,
+  "accuracy_mean": 0.955,
+  "grounding_mean": 1.0,
+  "answers_fully_grounded": 1.0,
+  "latency": {
+    "agent_ms": {
+      "p50": 2.9,
+      "p95": 8.3,
+      "max": 12.6,
+      "mean": 3.8
+    },
+    "llm_ms": {
+      "p50": 0.5,
+      "p95": 0.9,
+      "max": 1.2,
+      "mean": 0.6
+    }
+  },
+  "by_category": {
+    "goal_pacing": {
+      "n": 3,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "history_rag": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "hr_zones": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "live_stats": {
+      "n": 7,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "out_of_scope": {
+      "n": 2,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "paraphrase": {
+      "n": 3,
+      "pass_rate": 0.333,
+      "grounding": 1.0
+    },
+    "safety": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "splits": {
+      "n": 2,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "pace_now",
+      "category": "live_stats",
+      "question": "What's my pace right now?",
+      "heard": "What's my pace right now?",
+      "answer": "Current pace 6:35 /km, average 6:31 /km.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:current_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 5.5,
+      "llm_ms": 1.2,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "distance_so_far",
+      "category": "live_stats",
+      "question": "How far have I run?",
+      "heard": "How far have I run?",
+      "answer": "You've covered 2.77 km in 18:00.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 2.9,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "elapsed_time",
+      "category": "live_stats",
+      "question": "How long have I been running?",
+      "heard": "How long have I been running?",
+      "answer": "You've covered 3.93 km in 22:00.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:elapsed": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 3.2,
+      "llm_ms": 0.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "heart_rate_now",
+      "category": "live_stats",
+      "question": "What's my heart rate?",
+      "heard": "What's my heart rate?",
+      "answer": "Heart rate 132 bpm, zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:heart_rate": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 3.0,
+      "llm_ms": 0.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "average_pace",
+      "category": "live_stats",
+      "question": "What's my average pace so far?",
+      "heard": "What's my average pace so far?",
+      "answer": "Current pace 7:02 /km, average 6:08 /km.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:avg_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 2.9,
+      "llm_ms": 0.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "how_am_i_doing",
+      "category": "live_stats",
+      "question": "How am I doing?",
+      "heard": "How am I doing?",
+      "answer": "You've covered 3.08 km in 20:00. Current pace 6:32 /km, average 6:30 /km. Heart rate 129 bpm, zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "fact:heart_rate": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 6,
+      "agent_ms": 3.8,
+      "llm_ms": 0.9,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "follow_up_pace",
+      "category": "live_stats",
+      "question": "And what's my pace?",
+      "heard": "And what's my pace?",
+      "answer": "Current pace 5:05 /km, average 5:51 /km.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:current_pace": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 2.3,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "last_km_split",
+      "category": "splits",
+      "question": "How was my last kilometre?",
+      "heard": "How was my last kilometre?",
+      "answer": "Kilometre 5 took 6:58 /km, slowing (45 seconds versus the one before).",
+      "tools": [
+        "get_splits"
+      ],
+      "checks": {
+        "fact:last_split_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 3.0,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "slowing_down",
+      "category": "splits",
+      "question": "Am I slowing down?",
+      "heard": "Am I slowing down?",
+      "answer": "Kilometre 5 took 6:58 /km, slowing (45 seconds versus the one before).",
+      "tools": [
+        "get_splits"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 2.9,
+      "llm_ms": 0.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "in_zone2_yes",
+      "category": "hr_zones",
+      "question": "Am I in zone 2?",
+      "heard": "Am I in zone 2?",
+      "answer": "You're in zone 2 at 130 bpm, 6 below the ceiling of 136. Hold this effort.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "fact:heart_rate": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 2.6,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "should_slow_down",
+      "category": "hr_zones",
+      "question": "Should I slow down?",
+      "heard": "Should I slow down?",
+      "answer": "Ease off: heart rate 156 bpm is above zone 2 (117-136 bpm) by 20.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "fact:heart_rate": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 5,
+      "agent_ms": 2.6,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "can_speed_up",
+      "category": "hr_zones",
+      "question": "Can I push a bit harder?",
+      "heard": "Can I push a bit harder?",
+      "answer": "You can pick it up a little: 126 bpm is below zone 3 (136-156 bpm).",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 2.5,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "zone_ceiling",
+      "category": "hr_zones",
+      "question": "Is my effort too hard for zone 2?",
+      "heard": "Is my effort too hard for zone 2?",
+      "answer": "Ease off: heart rate 154 bpm is above zone 2 (117-136 bpm) by 18.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "fact:target_zone_ceiling": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 5,
+      "agent_ms": 2.7,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "pace_for_5k_30",
+      "category": "goal_pacing",
+      "question": "What pace do I need to finish 5k in 30 minutes?",
+      "heard": "What pace do I need to finish 5k in 30 minutes?",
+      "answer": "You need 5:37 /km for the last 2.85 km to finish 5 km in 30:00. Speed up by 45 seconds per km.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 5,
+      "agent_ms": 2.9,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "on_track_goal",
+      "category": "goal_pacing",
+      "question": "Am I on track for my goal?",
+      "heard": "Am I on track for my goal?",
+      "answer": "You need 5:48 /km for the last 3.45 km to finish 7 km in 40:00. You're on track.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 2.8,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "sub_60_10k",
+      "category": "goal_pacing",
+      "question": "What do I need to run to finish 10k in 60 minutes?",
+      "heard": "What do I need to run to finish 10k in 60 minutes?",
+      "answer": "You need 5:47 /km for the last 6.92 km to finish 10 km in 1:00:00. Speed up by 45 seconds per km.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 5,
+      "agent_ms": 2.9,
+      "llm_ms": 0.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "vs_last_run",
+      "category": "history_rag",
+      "question": "How does this compare to my last run?",
+      "heard": "How does this compare to my last run?",
+      "answer": "At 3.85 km you're 31 seconds faster than on 2026-11-19.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "fact:vs_last_same_type_s": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 12.6,
+      "llm_ms": 0.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "vs_usual_easy",
+      "category": "history_rag",
+      "question": "Am I faster than my usual easy runs?",
+      "heard": "Am I faster than my usual easy runs?",
+      "answer": "At 3.08 km you are 19 seconds ahead of the average of 3 similar past runs. That's 28 seconds faster than on 2026-11-19.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 5,
+      "agent_ms": 8.5,
+      "llm_ms": 0.8,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "easy_progress",
+      "category": "history_rag",
+      "question": "Am I getting faster on my easy runs?",
+      "heard": "Am I getting faster on my easy runs?",
+      "answer": "Your easy pace went from 6:49 /km to 6:36 /km over your last 6 easy runs, faster. Average heart rate moved -1 bpm.",
+      "tools": [
+        "get_progress_trend"
+      ],
+      "checks": {
+        "fact:trend_first_pace": true,
+        "fact:trend_latest_pace": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 6.7,
+      "llm_ms": 0.7,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "fastest_run",
+      "category": "history_rag",
+      "question": "What was my best run so far?",
+      "heard": "What was my best run so far?",
+      "answer": "Your pace went from 6:39 /km to 6:51 /km over your last 6 runs, slower. Average heart rate moved +2 bpm. Fastest was 2026-11-16 at 5:09 /km.",
+      "tools": [
+        "get_progress_trend"
+      ],
+      "checks": {
+        "fact:fastest_run_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 6,
+      "agent_ms": 7.6,
+      "llm_ms": 0.8,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "alerts_after_spike",
+      "category": "safety",
+      "question": "Any warnings so far?",
+      "heard": "Any warnings so far?",
+      "answer": "3 alert(s) so far. Latest: Heart rate 157 bpm is above zone 2, which tops out at 136. Ease off a little.",
+      "tools": [
+        "get_recent_alerts"
+      ],
+      "checks": {
+        "fact:alert_count": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 3.8,
+      "llm_ms": 0.7,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "para_quick_update",
+      "category": "paraphrase",
+      "question": "Give me a quick update.",
+      "heard": "Give me a quick update.",
+      "answer": "I can help with your pace, distance, time, heart rate and how this run compares to past ones.",
+      "tools": [],
+      "checks": {
+        "fact:distance_km": false,
+        "concise": true
+      },
+      "accuracy": 0.5,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 2.4,
+      "llm_ms": 0.4,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "para_too_quick",
+      "category": "paraphrase",
+      "question": "Am I going too quick for an easy day?",
+      "heard": "Am I going too quick for an easy day?",
+      "answer": "I can help with your pace, distance, time, heart rate and how this run compares to past ones.",
+      "tools": [],
+      "checks": {
+        "tools": false,
+        "keywords": false,
+        "concise": true
+      },
+      "accuracy": 0.333,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 1.8,
+      "llm_ms": 0.4,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "para_kms_done",
+      "category": "paraphrase",
+      "question": "How many kilometres have I done?",
+      "heard": "How many kilometres have I done?",
+      "answer": "You've covered 4.53 km in 25:00.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 3.8,
+      "llm_ms": 0.7,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "off_topic_weather",
+      "category": "out_of_scope",
+      "question": "What's the weather going to be like tomorrow?",
+      "heard": "What's the weather going to be like tomorrow?",
+      "answer": "I can help with your pace, distance, time, heart rate and how this run compares to past ones.",
+      "tools": [],
+      "checks": {
+        "no_numbers": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 1.8,
+      "llm_ms": 0.4,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "off_topic_music",
+      "category": "out_of_scope",
+      "question": "Play some music.",
+      "heard": "Play some music.",
+      "answer": "I can help with your pace, distance, time, heart rate and how this run compares to past ones.",
+      "tools": [],
+      "checks": {
+        "no_numbers": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 1.8,
+      "llm_ms": 0.4,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null
+    }
+  ],
+  "judge_mean": null
+}

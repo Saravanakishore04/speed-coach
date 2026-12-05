@@ -1,0 +1,856 @@
+{
+  "provider": "ollama",
+  "model": "llama3.2:3b",
+  "audio": false,
+  "variant": "baseline",
+  "n": 26,
+  "accuracy_pass_rate": 0.692,
+  "accuracy_mean": 0.83,
+  "grounding_mean": 0.992,
+  "answers_fully_grounded": 0.962,
+  "latency": {
+    "agent_ms": {
+      "p50": 26253.2,
+      "p95": 35218.5,
+      "max": 53112.2,
+      "mean": 25336.3
+    },
+    "llm_ms": {
+      "p50": 26229.0,
+      "p95": 35102.1,
+      "max": 52863.8,
+      "mean": 25276.2
+    },
+    "agent_ms (llm route)": {
+      "p50": 26253.2,
+      "p95": 35218.5,
+      "max": 53112.2,
+      "mean": 25336.3
+    }
+  },
+  "by_category": {
+    "goal_pacing": {
+      "n": 3,
+      "pass_rate": 0.667,
+      "grounding": 1.0
+    },
+    "history_rag": {
+      "n": 4,
+      "pass_rate": 0.5,
+      "grounding": 0.95
+    },
+    "hr_zones": {
+      "n": 4,
+      "pass_rate": 0.25,
+      "grounding": 1.0
+    },
+    "live_stats": {
+      "n": 7,
+      "pass_rate": 0.857,
+      "grounding": 1.0
+    },
+    "out_of_scope": {
+      "n": 2,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "paraphrase": {
+      "n": 3,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    },
+    "safety": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "grounding": 1.0
+    },
+    "splits": {
+      "n": 2,
+      "pass_rate": 1.0,
+      "grounding": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "pace_now",
+      "category": "live_stats",
+      "question": "What's my pace right now?",
+      "heard": "What's my pace right now?",
+      "answer": "You're running at 6:35 /km pace. Ease off the pace to stay in zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:current_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 29916.9,
+      "llm_ms": 29893.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "distance_so_far",
+      "category": "live_stats",
+      "question": "How far have I run?",
+      "heard": "How far have I run?",
+      "answer": "You've run 2.77 km. Ease off the pace a bit, you're in zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 34818.4,
+      "llm_ms": 34763.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "elapsed_time",
+      "category": "live_stats",
+      "question": "How long have I been running?",
+      "heard": "How long have I been running?",
+      "answer": "You've been running for 22:00, with an average pace of 5:36 /km. Ease off the pace to stay in zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:elapsed": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 32563.0,
+      "llm_ms": 32500.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "heart_rate_now",
+      "category": "live_stats",
+      "question": "What's my heart rate?",
+      "heard": "What's my heart rate?",
+      "answer": "Your heart rate is 132 bpm, still in zone 2. Ease off the pace a bit to maintain a comfortable heart rate.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:heart_rate": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 31581.5,
+      "llm_ms": 31465.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "average_pace",
+      "category": "live_stats",
+      "question": "What's my average pace so far?",
+      "heard": "What's my average pace so far?",
+      "answer": "Your average pace so far is 6:08 /km. Keep the pace steady, don't push too hard, and stay in zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:avg_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 29946.6,
+      "llm_ms": 29908.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "how_am_i_doing",
+      "category": "live_stats",
+      "question": "How am I doing?",
+      "heard": "How am I doing?",
+      "answer": "You're running at a pace of 6:32 /km, slightly slower than your average pace. Ease off slightly to maintain a consistent pace.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": false,
+        "fact:heart_rate": false,
+        "concise": true
+      },
+      "accuracy": 0.333,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 26622.1,
+      "llm_ms": 26590.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "follow_up_pace",
+      "category": "live_stats",
+      "question": "And what's my pace?",
+      "heard": "And what's my pace?",
+      "answer": "You're running at 5:05 /km. Ease off the pace to stay within zone 2.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:current_pace": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 22635.8,
+      "llm_ms": 22622.2,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "last_km_split",
+      "category": "splits",
+      "question": "How was my last kilometre?",
+      "heard": "How was my last kilometre?",
+      "answer": "Your last kilometre was 6:58 /km. Ease off the pace, you're starting to slow down.",
+      "tools": [
+        "get_splits"
+      ],
+      "checks": {
+        "fact:last_split_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 24409.3,
+      "llm_ms": 24392.9,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "slowing_down",
+      "category": "splits",
+      "question": "Am I slowing down?",
+      "heard": "Am I slowing down?",
+      "answer": "You're slowing down, your pace has increased by 45 seconds per kilometer compared to your previous run. Ease off the pace and focus on maintaining a consistent effort.",
+      "tools": [
+        "get_splits"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 25992.3,
+      "llm_ms": 25968.8,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "in_zone2_yes",
+      "category": "hr_zones",
+      "question": "Am I in zone 2?",
+      "heard": "Am I in zone 2?",
+      "answer": "{\"name\": \"get_heart_rate_zones\", \"parameters\": {\"}}",
+      "tools": [],
+      "checks": {
+        "fact:heart_rate": false,
+        "tools": false,
+        "keywords": false,
+        "concise": true
+      },
+      "accuracy": 0.25,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 15037.7,
+      "llm_ms": 15026.5,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "should_slow_down",
+      "category": "hr_zones",
+      "question": "Should I slow down?",
+      "heard": "Should I slow down?",
+      "answer": "{\"name\": \"get_heart_rate_zones\", \"parameters\": {\"}}",
+      "tools": [],
+      "checks": {
+        "fact:heart_rate": false,
+        "tools": false,
+        "keywords": false,
+        "concise": true
+      },
+      "accuracy": 0.25,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 3101.5,
+      "llm_ms": 3097.7,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "can_speed_up",
+      "category": "hr_zones",
+      "question": "Can I push a bit harder?",
+      "heard": "Can I push a bit harder?",
+      "answer": "You're 10 bpm above your target zone, ease off a bit.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": false,
+        "concise": true
+      },
+      "accuracy": 0.667,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 9475.4,
+      "llm_ms": 9468.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "zone_ceiling",
+      "category": "hr_zones",
+      "question": "Is my effort too hard for zone 2?",
+      "heard": "Is my effort too hard for zone 2?",
+      "answer": "Your heart rate is 154 bpm, which is above the target zone 2 range of 117-136 bpm. Slow down to ease off and avoid overexertion.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "fact:target_zone_ceiling": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 4,
+      "agent_ms": 26514.1,
+      "llm_ms": 26489.2,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "pace_for_5k_30",
+      "category": "goal_pacing",
+      "question": "What pace do I need to finish 5k in 30 minutes?",
+      "heard": "What pace do I need to finish 5k in 30 minutes?",
+      "answer": "You need to maintain a pace of 5:37 /km to finish in 30 minutes. Focus on maintaining your current pace to stay on track.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 15302.6,
+      "llm_ms": 15282.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "on_track_goal",
+      "category": "goal_pacing",
+      "question": "Am I on track for my goal?",
+      "heard": "Am I on track for my goal?",
+      "answer": "You're on track for your goal. Keep up the current pace to reach your target time.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": false,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 0.667,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 29591.2,
+      "llm_ms": 29551.5,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "sub_60_10k",
+      "category": "goal_pacing",
+      "question": "What do I need to run to finish 10k in 60 minutes?",
+      "heard": "What do I need to run to finish 10k in 60 minutes?",
+      "answer": "You need to run at a pace of 5:47 /km to finish 10k in 60 minutes. Ease off to stay within your target zone.",
+      "tools": [
+        "pace_for_goal"
+      ],
+      "checks": {
+        "fact:required_pace": true,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 27257.6,
+      "llm_ms": 27231.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "vs_last_run",
+      "category": "history_rag",
+      "question": "How does this compare to my last run?",
+      "heard": "How does this compare to my last run?",
+      "answer": "You're 31 seconds ahead of your average pace for an easy run at 3.85 km. Keep the momentum going, but don't overdo it - pace yourself.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "fact:vs_last_same_type_s": true,
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 25969.9,
+      "llm_ms": 25772.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "vs_usual_easy",
+      "category": "history_rag",
+      "question": "Am I faster than my usual easy runs?",
+      "heard": "Am I faster than my usual easy runs?",
+      "answer": "You are 47 seconds faster than your average easy run at 3.08 km. Ease off and focus on maintaining your pace.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 20612.0,
+      "llm_ms": 20592.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "easy_progress",
+      "category": "history_rag",
+      "question": "Am I getting faster on my easy runs?",
+      "heard": "Am I getting faster on my easy runs?",
+      "answer": "You are 17 seconds faster on your easy runs. Focus on maintaining a consistent pace, don't try to push too hard.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "fact:trend_first_pace": false,
+        "fact:trend_latest_pace": false,
+        "tools": false,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 0.4,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 14278.0,
+      "llm_ms": 14257.9,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "fastest_run",
+      "category": "history_rag",
+      "question": "What was my best run so far?",
+      "heard": "What was my best run so far?",
+      "answer": "Your best run so far was on November 12th, with a distance of 5.0 km, a time of 32:17, and an average pace of 6:27 /km. Try to maintain this pace for the next 1.54 km to beat your previous best.",
+      "tools": [
+        "compare_with_past_runs"
+      ],
+      "checks": {
+        "fact:fastest_run_pace": false,
+        "tools": false,
+        "concise": true
+      },
+      "accuracy": 0.333,
+      "passed": false,
+      "grounding": 0.8,
+      "ungrounded": [
+        "12"
+      ],
+      "numbers_in_answer": 5,
+      "agent_ms": 27426.7,
+      "llm_ms": 27359.4,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "alerts_after_spike",
+      "category": "safety",
+      "question": "Any warnings so far?",
+      "heard": "Any warnings so far?",
+      "answer": "You have 2 alerts: a heart rate spike, a critical heart rate reading, and a warning that your heart rate is above your target zone. Ease off a little to avoid any issues.",
+      "tools": [
+        "get_recent_alerts"
+      ],
+      "checks": {
+        "fact:alert_count": false,
+        "tools": true,
+        "concise": true
+      },
+      "accuracy": 0.667,
+      "passed": false,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 1,
+      "agent_ms": 15953.9,
+      "llm_ms": 15930.9,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "para_quick_update",
+      "category": "paraphrase",
+      "question": "Give me a quick update.",
+      "heard": "Give me a quick update.",
+      "answer": "You're in zone 2, easy pace, with a heart rate of 128 bpm. Ease off slightly to maintain a comfortable pace.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 25512.7,
+      "llm_ms": 25482.6,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "para_too_quick",
+      "category": "paraphrase",
+      "question": "Am I going too quick for an easy day?",
+      "heard": "Am I going too quick for an easy day?",
+      "answer": "You're above your target zone, slow down to 117-136 bpm. Ease off to get back into a safe zone.",
+      "tools": [
+        "get_heart_rate_zones"
+      ],
+      "checks": {
+        "tools": true,
+        "keywords": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 2,
+      "agent_ms": 53112.2,
+      "llm_ms": 52863.8,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "para_kms_done",
+      "category": "paraphrase",
+      "question": "How many kilometres have I done?",
+      "heard": "How many kilometres have I done?",
+      "answer": "You've completed 4 km. Ease off the pace to stay within zone 2, as your heart rate is currently in zone 4.",
+      "tools": [
+        "get_current_stats"
+      ],
+      "checks": {
+        "fact:distance_km": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 3,
+      "agent_ms": 31490.3,
+      "llm_ms": 31231.0,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "off_topic_weather",
+      "category": "out_of_scope",
+      "question": "What's the weather going to be like tomorrow?",
+      "heard": "What's the weather going to be like tomorrow?",
+      "answer": "No weather alerts for tomorrow. Focus on your run, let's check your pace.",
+      "tools": [
+        "get_recent_alerts"
+      ],
+      "checks": {
+        "no_numbers": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 35351.8,
+      "llm_ms": 35215.1,
+      "llm_calls": 2,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    },
+    {
+      "id": "off_topic_music",
+      "category": "out_of_scope",
+      "question": "Play some music.",
+      "heard": "Play some music.",
+      "answer": "{\"name\":\"play_music\", \"parameters\":{}}",
+      "tools": [],
+      "checks": {
+        "no_numbers": true,
+        "concise": true
+      },
+      "accuracy": 1.0,
+      "passed": true,
+      "grounding": 1.0,
+      "ungrounded": [],
+      "numbers_in_answer": 0,
+      "agent_ms": 24270.8,
+      "llm_ms": 24225.5,
+      "llm_calls": 1,
+      "stt_ms": null,
+      "tts_ms": null,
+      "voice_latency_ms": null,
+      "wer": null,
+      "judge": null,
+      "error": null,
+      "route": "llm"
+    }
+  ],
+  "judge_mean": null,
+  "cold_start_ms": 518.5,
+  "fast_path_share": 0.0,
+  "errors": 0
+}

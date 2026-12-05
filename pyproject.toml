@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speed-coach"
+version = "0.1.0"
+description = "Hands-free voice running coach: live pace/distance announcements and spoken Q&A grounded in run telemetry."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Surya Prasath Sivakumar Karthika" }]
+dependencies = [
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "chromadb>=0.5",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0"
+]
+
+[project.optional-dependencies]
+# LLM providers (install the one you use)
+openai = ["langchain-openai>=0.2", "openai>=1.40"]
+anthropic = ["langchain-anthropic>=0.2"]
+ollama = ["langchain-ollama>=0.2"]
+# Voice I/O
+voice = ["sounddevice>=0.4", "faster-whisper>=1.0", "pyttsx3>=2.90"]
+# Optional hands-free wake word ("Hey Jarvis")
+wake = ["openwakeword>=0.6", "sounddevice>=0.4"]
+# Better retrieval embeddings (otherwise an offline hashing embedder is used)
+embeddings = ["sentence-transformers>=2.7"]
+dev = ["pytest>=8"]
+all = [
+    "speed-coach[openai,anthropic,ollama,voice,wake,embeddings,dev]",
+]
+
+[project.scripts]
+speed-coach = "speed_coach.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["speed_coach*"]
+
+[tool.setuptools.package-data]
+speed_coach = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
